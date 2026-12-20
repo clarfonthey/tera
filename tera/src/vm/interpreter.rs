@@ -991,6 +991,7 @@ impl<'tera> VirtualMachine<'tera> {
     ) -> TeraResult<()> {
         let depth = self.component_recursion_depth + 1;
         if depth > MAX_COMPONENT_RECURSION_DEPTH {
+            dbg!(&context);
             return Err(Error::message(
                 "Maximum render recursion depth for components exceeded.",
             ));
